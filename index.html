@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minh Nguyen (Nguyễn Đạt Minh) — AI &amp; Computer Vision Researcher</title>
+
+  <!-- Google Fonts: Lora (Editorial Serif), Caveat (Hand-drawn Notes), JetBrains Mono (Metadata & Logic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS, Chart.js, Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --paper: #FAF7F0;
+      --paper-card: #FFFDF8;
+      --paper-inset: #F3EDE1;
+      --paper-nav: rgba(250, 247, 240, 0.94);
+      --ink: #1D2433;
+      --ink-secondary: #434C5E;
+      --ink-muted: #70788A;
+      --hairline: rgba(29, 36, 51, 0.16);
+      --border-ink: #1D2433;
+      --marker-blue: #2B59C3;
+      --marker-blue-wash: rgba(43, 89, 195, 0.12);
+      --marker-red: #D95D39;
+      --marker-red-wash: rgba(217, 93, 57, 0.13);
+      --marker-ochre: #C98A1A;
+      --marker-ochre-wash: rgba(233, 180, 76, 0.24);
+      --marker-sage: #3B7A57;
+      --marker-sage-wash: rgba(59, 122, 87, 0.14);
+      --grid-line: rgba(29, 36, 51, 0.055);
+      --shadow-sheet: 4px 4px 0px #1D2433;
+      --shadow-sheet-sm: 2px 2px 0px #1D2433;
+      --shadow-sheet-hover: 6px 6px 0px #1D2433;
+    }
+
+    [data-theme="dark"] {
+      --paper: #14171F;
+      --paper-card: #1B1F2A;
+      --paper-inset: #232836;
+      --paper-nav: rgba(20, 23, 31, 0.94);
+      --ink: #F2ECE1;
+      --ink-secondary: #C8C1B4;
+      --ink-muted: #8F95A3;
+      --hairline: rgba(242, 236, 225, 0.16);
+      --border-ink: #D8D0C1;
+      --marker-blue: #74A3FF;
+      --marker-blue-wash: rgba(116, 163, 255, 0.17);
+      --marker-red: #F07F5E;
+      --marker-red-wash: rgba(240, 127, 94, 0.17);
+      --marker-ochre: #ECC062;
+      --marker-ochre-wash: rgba(236, 192, 98, 0.20);
+      --marker-sage: #62C38E;
+      --marker-sage-wash: rgba(98, 195, 142, 0.16);
+      --grid-line: rgba(242, 236, 225, 0.045);
+      --shadow-sheet: 4px 4px 0px rgba(0, 0, 0, 0.72);
+      --shadow-sheet-sm: 2px 2px 0px rgba(0, 0, 0, 0.72);
+      --shadow-sheet-hover: 6px 6px 0px rgba(0, 0, 0, 0.80);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Lora', Georgia, Cambria, serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Lora', Georgia, Cambria, serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      padding-bottom: 4.75rem;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      transition: background-color 0.35s ease, color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Reading Progress Ink Line */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 90;
+      background: var(--marker-red);
+      transition: width 0.08s linear;
+    }
+
+    /* Editorial Top Bar */
+    .paper-nav {
+      background: var(--paper-nav);
+      border-bottom: 1.5px solid var(--border-ink);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Sketchbook Sheet Surface */
+    .sketch-sheet {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sheet);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease;
+    }
+
+    .sketch-sheet-interactive:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: var(--shadow-sheet-hover);
+    }
+
+    .sketch-inset {
+      background: var(--paper-inset);
+      border: 1.5px dashed var(--hairline);
+      border-radius: 10px;
+    }
+
+    /* Tactile Ink Buttons (Tinycharts Press Feel) */
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-ink);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-weight: 500;
+      box-shadow: var(--shadow-sheet-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ink:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--border-ink);
+    }
+
+    .btn-ink:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--border-ink);
+    }
+
+    .btn-ink-primary {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+
+    .btn-ink-primary:hover:not(:disabled) {
+      background: var(--marker-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-ink-accent {
+      background: var(--marker-red);
+      color: #FFFFFF;
+    }
+
+    .btn-ink-accent:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-ink.is-active {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+
+    /* Nav Links */
+    .nav-link {
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      border: 1.5px solid transparent;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: var(--paper-inset);
+    }
+
+    .nav-link.active {
+      color: var(--ink);
+      background: var(--marker-ochre-wash);
+      border-color: var(--border-ink);
+      font-weight: 600;
+    }
+
+    /* Marker Highlights & Hand-drawn Underlines */
+    .marker-highlight {
+      padding: 0 0.28rem;
+      border-radius: 4px;
+      background: var(--marker-ochre-wash);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .marker-highlight-blue {
+      padding: 0 0.28rem;
+      border-radius: 4px;
+      background: var(--marker-blue-wash);
+    }
+
+    .term-note {
+      display: inline-flex;
+      align-items: baseline;
+      border-bottom: 2px dashed var(--marker-red);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: help;
+      padding-bottom: 1px;
+      background: transparent;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .term-note:hover,
+    .term-note:focus {
+      color: var(--marker-red);
+      background: var(--marker-red-wash);
+      outline: none;
+    }
+
+    .term-tooltip {
+      position: fixed;
+      z-index: 95;
+      max-width: min(320px, calc(100vw - 24px));
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: var(--shadow-sheet);
+      color: var(--ink);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .term-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Playable Research Desk Sketch & Typing Automation Animations */
+    @keyframes deskBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(1.8px); }
+    }
+    @keyframes handTypeLeft {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      35% { transform: translate(2px, -3.5px) rotate(-4deg); }
+      65% { transform: translate(-1px, 1.5px) rotate(2deg); }
+    }
+    @keyframes handTypeRight {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      30% { transform: translate(-2px, 1.5px) rotate(-2deg); }
+      70% { transform: translate(2px, -3.5px) rotate(4deg); }
+    }
+    @keyframes handReadNote {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(18px, -2px) rotate(5deg); }
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    @keyframes coffeeSteam {
+      0% { transform: translateY(3px); opacity: 0.2; }
+      50% { transform: translateY(-4px); opacity: 0.85; }
+      100% { transform: translateY(-10px); opacity: 0.1; }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes keyTapPulse {
+      0%, 100% { opacity: 0.2; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-2.5px); }
+    }
+    @keyframes headNod {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(2.2deg); }
+      75% { transform: rotate(-1.2deg); }
+    }
+    .desk-torso {
+      animation: deskBreathe 3.4s ease-in-out infinite;
+    }
+    .desk-head {
+      transform-origin: 270px 104px;
+      transition: transform 0.35s ease;
+    }
+    .desk-scene.is-reading .desk-head {
+      transform: rotate(7deg) translate(4px, 2px);
+    }
+    .desk-scene.is-typing .desk-head {
+      animation: headNod 2.6s ease-in-out infinite;
+    }
+    .desk-eyes {
+      transform-origin: 270px 98px;
+      animation: eyeBlink 4.6s ease-in-out infinite;
+    }
+    .desk-hand-left {
+      transform-origin: 238px 168px;
+    }
+    .desk-hand-right {
+      transform-origin: 300px 168px;
+    }
+    .desk-scene.is-typing .desk-hand-left {
+      animation: handTypeLeft 0.34s ease-in-out infinite;
+    }
+    .desk-scene.is-typing .desk-hand-right {
+      animation: handTypeRight 0.34s ease-in-out infinite 0.14s;
+    }
+    .desk-scene.is-reading .desk-hand-right {
+      animation: handReadNote 1.8s ease-in-out infinite;
+    }
+    .desk-steam-1 { animation: coffeeSteam 2.4s ease-in-out infinite; }
+    .desk-steam-2 { animation: coffeeSteam 2.4s ease-in-out infinite 0.8s; }
+    .desk-cursor { animation: cursorBlink 0.85s steps(1, end) infinite; }
+    .desk-key-pop { opacity: 0; }
+    .desk-scene.is-typing .desk-key-pop-1 { animation: keyTapPulse 0.42s ease-in-out infinite; }
+    .desk-scene.is-typing .desk-key-pop-2 { animation: keyTapPulse 0.42s ease-in-out infinite 0.18s; }
+    .desk-scene.is-typing .desk-key-pop-3 { animation: keyTapPulse 0.42s ease-in-out infinite 0.31s; }
+    .desk-clickable {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .desk-clickable:hover {
+      filter: brightness(0.97);
+    }
+    .paper-highlight {
+      transition: opacity 0.35s ease;
+      opacity: 0.28;
+    }
+    .paper-highlight.is-lit {
+      opacity: 0.95;
+    }
+
+    /* Expandable Accordions */
+    .abstract-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+    .abstract-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .abstract-panel > div { overflow: hidden; }
+
+    /* Mobile Bottom Dock */
+    .mobile-dock {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: var(--shadow-sheet);
+    }
+    .mobile-dock-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 0.38rem 0.35rem;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .mobile-dock-link.active {
+      color: var(--ink);
+      background: var(--marker-ochre-wash);
+      font-weight: 600;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 5.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 768px) {
+      #toast { bottom: 1.5rem; }
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #back-to-top {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-fast { animation: slowSpin 0.9s linear infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="selection:bg-amber-300/40">
+  <!-- Top Reading Progress Line -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Term Note Tooltip -->
+  <div id="term-tooltip" class="term-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Minimalist Sketchbook Top Navigation -->
+  <header class="paper-nav sticky top-0 z-50">
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center font-mono-code font-semibold text-xs tracking-tight border-[1.5px] transition-transform group-hover:-rotate-3 shrink-0"
+              style="background: var(--marker-ochre-wash); border-color: var(--border-ink); color: var(--ink); box-shadow: var(--shadow-sheet-sm);">
+          <img src="https://github.com/deadwishmen.png?size=96" alt="Minh Nguyen avatar"
+               class="w-full h-full object-cover"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">MN</span>
+        </span>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight">Minh Nguyen</div>
+          <div class="font-hand text-sm -mt-0.5 hidden sm:block" style="color: var(--ink-muted);">AI &amp; Vision Sketchbook</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1" id="desktop-nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#publications" class="nav-link">Publications</a>
+        <a href="#metrics" class="nav-link">Metrics</a>
+        <a href="#connect" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <a href="https://vitalab.hcmue.edu.vn/" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex btn-ink px-3 py-1.5 text-xs font-mono-code">
+          <span>VITA Lab</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <button id="theme-toggle" type="button" class="btn-ink w-10 h-10"
+                aria-label="Toggle Light and Dark Sketchbook Theme" title="Toggle Paper / Blueprint Mode">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden btn-ink w-10 h-10"
+                aria-label="Toggle navigation menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="md:hidden hidden border-t-[1.5px] px-4 py-3"
+         style="background: var(--paper-card); border-color: var(--border-ink);">
+      <div class="flex flex-col gap-1">
+        <a href="#about" class="nav-link block">01 · About &amp; Education</a>
+        <a href="#research" class="nav-link block">02 · Research Directions</a>
+        <a href="#publications" class="nav-link block">03 · Publications (Live Sync)</a>
+        <a href="#metrics" class="nav-link block">04 · Citations &amp; Network</a>
+        <a href="#connect" class="nav-link block">05 · Contact &amp; Links</a>
+        <a href="https://vitalab.hcmue.edu.vn/" target="_blank" rel="noopener noreferrer"
+           class="nav-link flex items-center justify-between font-semibold" style="color: var(--marker-blue);">
+          <span>VITA Lab (HCMUE)</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: Editorial Intro + Playable Tinycharts-Style Statechart Sheet -->
+    <section id="hero" class="pt-10 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto space-y-8 sm:space-y-10">
+        <!-- Editorial Header Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://vitalab.hcmue.edu.vn/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono-code border-[1.5px]"
+                 style="background: var(--paper-card); border-color: var(--border-ink); box-shadow: var(--shadow-sheet-sm);">
+                <span class="w-2 h-2 rounded-full" style="background: var(--marker-sage);"></span>
+                <span>VITA Lab · HCMUE</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+              <span class="font-hand text-lg" style="color: var(--marker-red);">
+                ← Ho Chi Minh City, Vietnam
+              </span>
+            </div>
+
+            <h1 class="font-bold leading-[1.12] tracking-tight" style="font-size: clamp(2.15rem, 4.8vw, 3.35rem);">
+              Minh Nguyen
+              <span class="block font-normal text-lg sm:text-xl mt-2" style="color: var(--ink-muted);">
+                Nguyễn Đạt Minh · M.Sc. in Computer Science
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--ink-secondary);">
+              AI Engineer &amp; Deep Learning Researcher studying
+              <span class="marker-highlight font-semibold" style="color: var(--ink);">Computer Vision</span>,
+              <span class="marker-highlight-blue font-semibold" style="color: var(--ink);">Affective Computing</span>,
+              and classroom student engagement recognition through interpretable multimodal learning.
+            </p>
+
+            <!-- Hand-drawn Margin Note Trigger Bar -->
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm" style="color: var(--ink-muted);">
+              <span class="font-hand text-lg font-semibold" style="color: var(--marker-blue);">Pencil notes:</span>
+              <button type="button" class="term-note" data-term="mcfa">mCFA</button>
+              <span>·</span>
+              <button type="button" class="term-note" data-term="gat">Social Context GAT</button>
+              <span>·</span>
+              <button type="button" class="term-note" data-term="cbm">CBM</button>
+              <span class="text-xs italic">(hover or tap to read)</span>
+            </div>
+
+            <!-- Tinycharts-Style Copyable Quick Contact Strip -->
+            <div class="max-w-xl">
+              <div class="font-mono-code text-[11px] uppercase tracking-wider mb-1.5" style="color: var(--ink-muted);">
+                Direct email · click to copy
+              </div>
+              <div class="flex items-stretch rounded-lg border-[1.5px] overflow-hidden"
+                   style="background: var(--paper-card); border-color: var(--border-ink); box-shadow: var(--shadow-sheet-sm);">
+                <a href="mailto:nguyendatminhvn@gmail.com"
+                   class="flex-1 px-3.5 py-2.5 font-mono-code text-xs sm:text-sm truncate hover:underline"
+                   style="color: var(--ink);">
+                  nguyendatminhvn@gmail.com
+                </a>
+                <button id="hero-copy-email" type="button"
+                        class="px-4 py-2 font-mono-code text-xs font-semibold border-l-[1.5px] flex items-center gap-1.5 cursor-pointer transition-colors"
+                        style="background: var(--paper-inset); border-color: var(--border-ink); color: var(--ink);">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a href="#publications" class="btn-ink btn-ink-primary px-4 py-2 text-sm">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>Explore Publications</span>
+              </a>
+              <a href="https://scholar.google.com/citations?user=SxsRYQQAAAAJ&hl=vi" target="_blank" rel="noopener noreferrer"
+                 class="btn-ink px-3.5 py-2 text-sm">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                <span>Scholar</span>
+              </a>
+              <a href="https://www.linkedin.com/in/datminhnguyen/" target="_blank" rel="noopener noreferrer"
+                 class="btn-ink px-3.5 py-2 text-sm">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/deadwishmen" target="_blank" rel="noopener noreferrer"
+                 class="btn-ink px-3.5 py-2 text-sm">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Editorial Stamp Card (Compact Academic Metrics) -->
+          <div class="lg:col-span-4">
+            <div class="sketch-sheet p-5 sm:p-6">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b-[1.5px] border-dashed" style="border-color: var(--hairline);">
+                <span class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Field Sheet · 2026</span>
+                <span class="font-hand text-base font-bold" style="color: var(--marker-red);">∀ ∇ L</span>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-full border-2 overflow-hidden flex flex-col items-center justify-center shrink-0"
+                     style="background: var(--marker-blue-wash); border-color: var(--border-ink); box-shadow: 3px 3px 0px var(--border-ink);">
+                  <img src="https://github.com/deadwishmen.png?size=240" alt="Minh Nguyen GitHub avatar"
+                       class="w-full h-full object-cover"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="flex-col items-center justify-center" style="display:none;">
+                    <span class="text-xl font-bold tracking-tight">MN</span>
+                    <span class="font-mono-code text-[9px] uppercase" style="color: var(--marker-blue);">VITA</span>
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-bold text-lg leading-tight">Minh Nguyen</div>
+                  <div class="text-xs italic mt-0.5" style="color: var(--ink-secondary);">AI Engineer &amp; CV Researcher</div>
+                  <div class="text-xs mt-1 flex items-center gap-1" style="color: var(--ink-muted);">
+                    <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                    <span>Ho Chi Minh City</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t-[1.5px]" style="border-color: var(--hairline);">
+                <div class="p-2.5 rounded-lg border-[1.5px] text-center" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div id="metric-total-citations" class="text-xl font-bold font-mono-code" style="color: var(--marker-blue);">46</div>
+                  <div class="text-[11px]" style="color: var(--ink-muted);">Citations</div>
+                </div>
+                <div class="p-2.5 rounded-lg border-[1.5px] text-center" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div class="text-xl font-bold font-mono-code" style="color: var(--marker-red);">4</div>
+                  <div class="text-[11px]" style="color: var(--ink-muted);">h-index</div>
+                </div>
+                <div class="p-2.5 rounded-lg border-[1.5px] text-center" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div class="text-xl font-bold font-mono-code">3</div>
+                  <div class="text-[11px]" style="color: var(--ink-muted);">i10-index</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAYABLE TINYCHARTS-STYLE RESEARCH DESK SHEET -->
+        <div class="sketch-sheet overflow-hidden">
+          <!-- Sheet Top Bar -->
+          <div class="px-4 sm:px-6 py-3.5 border-b-[1.5px] flex flex-wrap items-center justify-between gap-3"
+               style="background: var(--paper-inset); border-color: var(--border-ink);">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono-code text-[11px] font-semibold px-2 py-0.5 rounded border inline-flex items-center gap-1.5"
+                    style="background: var(--paper-card); border-color: var(--border-ink); color: var(--marker-red);">
+                <span class="w-1.5 h-1.5 rounded-full inline-block animate-pulse" style="background: var(--marker-red);"></span>
+                LIVE DESK SHEET
+              </span>
+              <h2 class="font-bold text-sm sm:text-base">At the Research Desk · Studying Papers &amp; Coding</h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="sc-play-all" type="button" class="btn-ink btn-ink-accent px-3 py-1 text-xs font-mono-code">
+                <i id="sc-play-icon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                <span id="sc-play-label">Auto: ON</span>
+              </button>
+              <button id="sc-toggle-logic" type="button" class="btn-ink px-3 py-1 text-xs font-mono-code" aria-expanded="false">
+                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                <span>Show the logic</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hand-Drawn Interactive Researcher Desk SVG -->
+          <div class="p-4 sm:p-6">
+            <div class="w-full overflow-x-auto no-scrollbar">
+              <svg id="research-desk-svg" viewBox="0 0 840 295" class="desk-scene is-typing w-full min-w-[660px] h-auto select-none" role="img" aria-label="Hand-drawn interactive illustration of a researcher typing on a laptop with live typing automation while studying an academic paper">
+                <defs>
+                  <linearGradient id="lamp-glow" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0%" stop-color="var(--marker-ochre)" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="var(--marker-ochre)" stop-opacity="0.0" />
+                  </linearGradient>
+                  <clipPath id="screen-clip">
+                    <rect x="442" y="64" width="184" height="112" rx="6" />
+                  </clipPath>
+                </defs>
+
+                <!-- Handwritten top margin note -->
+                <text x="16" y="22" class="font-hand" font-size="16" fill="var(--ink-muted)">
+                  Live desk loop: read paper → highlight notes → type code &amp; LaTeX (click any item or button ↓)
+                </text>
+
+                <!-- Soft Desk Lamp Light Cone -->
+                <polygon points="88,78 195,215 24,215" fill="url(#lamp-glow)" />
+
+                <!-- Desk Lamp (Left) -->
+                <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="64" cy="212" rx="22" ry="6" fill="var(--paper-inset)" />
+                  <path d="M 64 210 L 52 142 L 88 84" fill="none" stroke-width="2.2" />
+                  <circle cx="52" cy="142" r="4" fill="var(--paper-card)" />
+                  <path d="M 74 78 L 106 86 L 96 102 L 66 92 Z" fill="var(--marker-ochre-wash)" />
+                  <circle cx="88" cy="96" r="4" fill="var(--marker-ochre)" stroke="none" opacity="0.85" />
+                </g>
+
+                <!-- Thought / Study Bubble above Researcher -->
+                <g id="desk-thought-bubble">
+                  <rect x="100" y="34" width="268" height="34" rx="10" fill="var(--paper-card)" stroke="var(--border-ink)" stroke-width="1.6" />
+                  <circle cx="218" cy="74" r="3.5" fill="var(--paper-card)" stroke="var(--border-ink)" stroke-width="1.4" />
+                  <circle cx="228" cy="82" r="2.2" fill="var(--paper-card)" stroke="var(--border-ink)" stroke-width="1.3" />
+                  <text id="desk-thought-text" x="234" y="56" text-anchor="middle" class="font-hand" font-size="15" fill="var(--marker-blue)">
+                    "Typing PyTorch &amp; LaTeX..."
+                  </text>
+                </g>
+
+                <!-- Wooden Chair Backrest -->
+                <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="160" y="132" width="18" height="84" rx="6" fill="var(--paper-inset)" />
+                  <path d="M 164 216 L 158 268 M 176 216 L 182 268" fill="none" />
+                </g>
+
+                <!-- RESEARCHER CHARACTER -->
+                <g class="desk-torso">
+                  <!-- Torso / Cozy Sweater -->
+                  <path d="M 205 212 C 204 162, 224 138, 258 138 C 292 138, 306 164, 304 212 Z"
+                        fill="var(--marker-blue-wash)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                  <!-- Collar & notebook badge detail -->
+                  <path d="M 244 140 L 258 156 L 272 140" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="258" y1="156" x2="258" y2="196" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.55" />
+
+                  <!-- Head + Hair + Glasses -->
+                  <g class="desk-head">
+                    <!-- Neck -->
+                    <rect x="250" y="124" width="16" height="16" rx="5" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="1.7" />
+                    <!-- Face -->
+                    <circle cx="262" cy="103" r="24" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="2" />
+                    <!-- Hand-drawn Hair -->
+                    <path d="M 237 100 C 236 78, 256 71, 276 78 C 287 82, 290 93, 286 101 C 280 92, 272 88, 260 89 C 249 90, 243 94, 237 100 Z"
+                          fill="var(--ink)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round" />
+                    <!-- Glasses -->
+                    <g stroke="var(--ink)" stroke-width="1.7" fill="var(--paper-card)" fill-opacity="0.55">
+                      <rect x="251" y="96" width="13" height="10" rx="3" />
+                      <rect x="268" y="96" width="13" height="10" rx="3" />
+                      <line x1="264" y1="101" x2="268" y2="101" />
+                      <line x1="242" y1="100" x2="251" y2="100" />
+                    </g>
+                    <!-- Blinking Eyes -->
+                    <g class="desk-eyes" fill="var(--ink)">
+                      <circle cx="258" cy="101" r="1.8" />
+                      <circle cx="275" cy="101" r="1.8" />
+                    </g>
+                    <!-- Subtle focused smile -->
+                    <path d="M 263 114 Q 268 117 273 114" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Left Arm & Hand (typing on keyboard) -->
+                  <g class="desk-hand-left">
+                    <path d="M 224 166 Q 260 184 316 196" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+                    <path d="M 222 178 Q 258 196 312 204" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
+                    <ellipse cx="322" cy="200" rx="10" ry="6" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="1.8" />
+                  </g>
+
+                  <!-- Right Arm & Hand (typing or reaching to paper) -->
+                  <g class="desk-hand-right">
+                    <path d="M 284 166 Q 312 184 352 197" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+                    <ellipse cx="358" cy="200" rx="10" ry="6" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="1.8" />
+                  </g>
+                </g>
+
+                <!-- DESK SURFACE -->
+                <g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+                  <rect x="20" y="212" width="800" height="14" rx="4" fill="var(--paper-inset)" />
+                  <line x1="56" y1="226" x2="56" y2="274" stroke-width="2.2" />
+                  <line x1="784" y1="226" x2="784" y2="274" stroke-width="2.2" />
+                  <line x1="18" y1="274" x2="822" y2="274" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.45" />
+                </g>
+
+                <!-- LAPTOP + LIVE AUTOMATION TERMINAL SCREEN (CLICKABLE) -->
+                <g id="desk-laptop" class="desk-clickable" data-action="type" tabindex="0">
+                  <!-- Keyboard Base -->
+                  <polygon points="304,212 436,212 454,196 322,196" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+                  <!-- Drawn Key Rows -->
+                  <g stroke="var(--ink-muted)" stroke-width="1.3" stroke-linecap="round">
+                    <line x1="328" y1="201" x2="438" y2="201" stroke-dasharray="7 5" />
+                    <line x1="320" y1="206" x2="432" y2="206" stroke-dasharray="9 5" />
+                  </g>
+                  <!-- Keystroke Pop Sparks (visible while typing) -->
+                  <g stroke="var(--marker-red)" stroke-width="1.6" stroke-linecap="round">
+                    <line class="desk-key-pop desk-key-pop-1" x1="342" y1="192" x2="338" y2="184" />
+                    <line class="desk-key-pop desk-key-pop-2" x1="366" y1="191" x2="366" y2="182" />
+                    <line class="desk-key-pop desk-key-pop-3" x1="392" y1="192" x2="397" y2="184" />
+                  </g>
+                  <!-- Laptop Screen Frame (angled upright monitor / laptop display) -->
+                  <rect x="434" y="54" width="200" height="134" rx="10" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="2.2" />
+                  <!-- Monitor Stand connecting to desk -->
+                  <path d="M 522 188 L 514 212 M 546 188 L 554 212" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+                  <rect x="498" y="207" width="72" height="5" rx="2.5" fill="var(--paper-inset)" stroke="var(--ink)" stroke-width="1.6" />
+
+                  <!-- Screen Inner Canvas -->
+                  <rect x="442" y="64" width="184" height="114" rx="6" fill="var(--paper-inset)" stroke="var(--ink)" stroke-width="1.4" />
+                  <!-- Window Header Dots -->
+                  <circle cx="452" cy="73" r="2.6" fill="var(--marker-red)" />
+                  <circle cx="461" cy="73" r="2.6" fill="var(--marker-ochre)" />
+                  <circle cx="470" cy="73" r="2.6" fill="var(--marker-sage)" />
+                  <text id="desk-screen-title" x="618" y="76" text-anchor="end" class="font-mono-code" font-size="8.5" fill="var(--ink-muted)">
+                    train_cbm.py
+                  </text>
+                  <line x1="442" y1="81" x2="626" y2="81" stroke="var(--hairline)" stroke-width="1.2" />
+
+                  <!-- Live Automated Typed Lines -->
+                  <g clip-path="url(#screen-clip)" class="font-mono-code" font-size="9.5">
+                    <text id="desk-code-1" x="450" y="96" fill="var(--marker-blue)">$ python run_paper.py</text>
+                    <text id="desk-code-2" x="450" y="112" fill="var(--ink)">z = encode(face, pose)</text>
+                    <text id="desk-code-3" x="450" y="128" fill="var(--ink)">c = cbm_head(z)</text>
+                    <text id="desk-code-4" x="450" y="144" fill="var(--marker-sage)"># writing LaTeX notes...</text>
+                    <text id="desk-code-5" x="450" y="162" fill="var(--marker-red)">&gt; </text>
+                    <rect id="desk-cursor-rect" class="desk-cursor" x="462" y="153" width="6" height="11" rx="1" fill="var(--marker-red)" />
+                  </g>
+                </g>
+
+                <!-- OPEN RESEARCH PAPER + ANNOTATIONS (CLICKABLE) -->
+                <g id="desk-paper" class="desk-clickable" data-action="read" tabindex="0">
+                  <!-- Paper Stack Underneath -->
+                  <rect x="656" y="198" width="136" height="14" rx="3" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="1.6" />
+                  <line x1="664" y1="205" x2="784" y2="205" stroke="var(--hairline)" stroke-width="1.2" />
+
+                  <!-- Open Two-Column Academic Paper Sheet (propped on reading stand) -->
+                  <g transform="translate(652, 68)">
+                    <!-- Paper page shadow -->
+                    <rect x="4" y="4" width="144" height="122" rx="6" fill="var(--ink)" opacity="0.12" />
+                    <!-- Main paper sheet -->
+                    <rect x="0" y="0" width="144" height="122" rx="6" fill="var(--paper-card)" stroke="var(--ink)" stroke-width="2" />
+                    <!-- Bookmark sticky tab -->
+                    <path d="M 114 -6 L 130 -6 L 130 8 L 122 3 L 114 8 Z" fill="var(--marker-red)" stroke="var(--ink)" stroke-width="1.3" />
+                    <!-- Paper Title Banner -->
+                    <text x="10" y="16" class="font-mono-code" font-size="7.5" font-weight="700" fill="var(--ink)">PAPER · ARXIV / CV</text>
+                    <line x1="10" y1="22" x2="104" y2="22" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+                    <line x1="10" y1="28" x2="86" y2="28" stroke="var(--ink-muted)" stroke-width="1.4" stroke-linecap="round" />
+
+                    <!-- Column 1: Text + Animated Highlights -->
+                    <rect id="hl-1" class="paper-highlight" x="9" y="36" width="56" height="7" rx="2" fill="var(--marker-ochre-wash)" />
+                    <line x1="10" y1="40" x2="62" y2="40" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="10" y1="48" x2="60" y2="48" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="10" y1="55" x2="56" y2="55" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+                    <rect id="hl-2" class="paper-highlight" x="9" y="61" width="54" height="7" rx="2" fill="var(--marker-blue-wash)" />
+                    <line x1="10" y1="65" x2="61" y2="65" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="10" y1="73" x2="58" y2="73" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="10" y1="80" x2="50" y2="80" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+
+                    <!-- Equation box in Col 1 -->
+                    <rect x="10" y="88" width="54" height="22" rx="4" fill="var(--paper-inset)" stroke="var(--ink)" stroke-width="1.2" />
+                    <text x="37" y="102" text-anchor="middle" class="font-mono-code" font-size="8" fill="var(--marker-red)">Eq. (4)</text>
+
+                    <!-- Column 2: Mini Figure + Highlight -->
+                    <rect x="74" y="36" width="60" height="36" rx="4" fill="var(--paper-inset)" stroke="var(--ink)" stroke-width="1.3" />
+                    <!-- Mini sketched chart inside paper figure -->
+                    <polyline points="80,66 92,56 104,60 116,46 128,42" fill="none" stroke="var(--marker-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="116" cy="46" r="2.2" fill="var(--marker-red)" />
+                    <rect id="hl-3" class="paper-highlight" x="74" y="79" width="58" height="7" rx="2" fill="var(--marker-sage-wash)" />
+                    <line x1="75" y1="83" x2="130" y2="83" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="75" y1="91" x2="124" y2="91" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="75" y1="98" x2="128" y2="98" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="75" y1="105" x2="112" y2="105" stroke="var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- COFFEE MUG WITH RISING STEAM (CLICKABLE) -->
+                <g id="desk-coffee" class="desk-clickable" data-action="sip" tabindex="0">
+                  <path class="desk-steam-1" d="M 118 175 Q 114 167 119 160" fill="none" stroke="var(--ink-muted)" stroke-width="1.6" stroke-linecap="round" />
+                  <path class="desk-steam-2" d="M 128 174 Q 132 166 127 159" fill="none" stroke="var(--ink-muted)" stroke-width="1.6" stroke-linecap="round" />
+                  <rect x="108" y="182" width="28" height="30" rx="5" fill="var(--marker-red-wash)" stroke="var(--ink)" stroke-width="1.8" />
+                  <path d="M 136 189 C 145 189, 145 204, 136 204" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" />
+                  <text x="122" y="201" text-anchor="middle" class="font-mono-code" font-size="7.5" font-weight="700" fill="var(--ink)">CV</text>
+                </g>
+
+                <!-- Handwritten Margin Callouts below desk -->
+                <text x="122" y="256" text-anchor="middle" class="font-hand" font-size="16" fill="var(--ink-muted)">coffee fuel ↑</text>
+                <text x="534" y="256" text-anchor="middle" class="font-hand" font-size="16" fill="var(--marker-blue)">automated typing &amp; code ↑</text>
+                <text x="724" y="256" text-anchor="middle" class="font-hand" font-size="16" fill="var(--marker-red)">studying paper ↑</text>
+              </svg>
+            </div>
+
+            <!-- Tactile Event Buttons + 1-Line Status Bar (Core Tinycharts Contract) -->
+            <div class="mt-4 pt-4 border-t-[1.5px] border-dashed space-y-3" style="border-color: var(--hairline);">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" class="sc-event-btn btn-ink px-3.5 py-1.5 text-xs font-mono-code" data-event="read">
+                  1. Study paper
+                </button>
+                <button type="button" class="sc-event-btn btn-ink px-3.5 py-1.5 text-xs font-mono-code" data-event="annotate">
+                  2. Highlight notes
+                </button>
+                <button type="button" class="sc-event-btn btn-ink px-3.5 py-1.5 text-xs font-mono-code" data-event="type">
+                  3. Type code &amp; LaTeX
+                </button>
+                <button type="button" class="sc-event-btn btn-ink px-3.5 py-1.5 text-xs font-mono-code" data-event="sip">
+                  4. Save &amp; sip coffee
+                </button>
+                <button id="sc-reset" type="button" class="btn-ink px-3 py-1.5 text-xs font-mono-code ml-auto"
+                        style="background: var(--paper-inset);">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>Reset</span>
+                </button>
+              </div>
+
+              <!-- 1-Line Status Strip -->
+              <div id="sc-status-bar" class="px-3.5 py-2.5 rounded-lg border-[1.5px] flex items-center gap-2.5 text-xs sm:text-sm"
+                   style="background: var(--paper-inset); border-color: var(--border-ink);">
+                <span id="sc-status-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--marker-blue);"></span>
+                <span id="sc-status-text" style="color: var(--ink);">
+                  <strong>State: TYPING</strong> — Automated typing active: drafting experiments and notes from the open paper.
+                </span>
+              </div>
+            </div>
+
+            <!-- Collapsible "Show the logic" Panel -->
+            <div id="sc-logic-panel" class="abstract-panel">
+              <div>
+                <div class="mt-4 p-4 rounded-xl border-[1.5px]" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono-code text-xs font-semibold uppercase tracking-wider" style="color: var(--marker-red);">
+                      The Logic · Research Desk Statechart
+                    </span>
+                    <span id="sc-logic-state-badge" class="font-mono-code text-[11px] px-2 py-0.5 rounded border"
+                          style="background: var(--paper-card); border-color: var(--border-ink);">
+                      current: TYPING
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono-code" style="color: var(--ink-secondary);">
+                    <div class="p-3 rounded-lg border" style="background: var(--paper-card); border-color: var(--hairline);">
+                      <div class="font-semibold mb-1.5" style="color: var(--ink);">Desk Workflow Loop</div>
+                      <ul class="space-y-1">
+                        <li>• READING → open paper &amp; inspect Eq. (4)</li>
+                        <li>• ANNOTATING → highlight key findings on page</li>
+                        <li>• TYPING → automated code &amp; LaTeX typewriter</li>
+                        <li>• SAVED → commit notes &amp; take a coffee sip</li>
+                      </ul>
+                    </div>
+                    <div class="p-3 rounded-lg border" style="background: var(--paper-card); border-color: var(--hairline);">
+                      <div class="font-semibold mb-1.5" style="color: var(--ink);">Interactive Controls</div>
+                      <ul class="space-y-1">
+                        <li>✓ Auto-loop cycles smoothly across all 4 desk states.</li>
+                        <li>✓ Live typewriter animates code &amp; LaTeX on screen.</li>
+                        <li>✓ Click the paper, laptop, or mug to jump directly.</li>
+                        <li>✓ Toggle Auto: ON/OFF to inspect any single state.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: ABOUT, EDUCATION & TECHNICAL STACK -->
+    <section id="about" class="py-12 sm:py-16 px-4 sm:px-6 border-t-[1.5px]" style="border-color: var(--hairline);">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8">
+          <div class="font-mono-code text-xs uppercase tracking-[0.18em]" style="color: var(--marker-red);">01 / Biography &amp; Education</div>
+          <h2 class="font-bold mt-1.5" style="font-size: clamp(1.65rem, 3.2vw, 2.25rem);">
+            Bridging Mathematics, Computer Vision &amp; Human-Centered AI
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Bio + Education Ledger -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="sketch-sheet p-6 sm:p-7">
+              <div class="space-y-4 text-[0.98rem] leading-relaxed" style="color: var(--ink-secondary);">
+                <p>
+                  I am <strong style="color: var(--ink);">Nguyễn Đạt Minh</strong> (Minh Nguyen), an AI Engineer and Computer Vision / Affective Computing researcher based in Ho Chi Minh City, Vietnam. I am a member of
+                  <a href="https://vitalab.hcmue.edu.vn/" target="_blank" rel="noopener noreferrer"
+                     class="font-semibold underline decoration-2 underline-offset-4" style="color: var(--marker-blue);">VITA Lab</a>
+                  (Vision, Intelligence and Affective Computing Laboratory) at Ho Chi Minh City University of Education (HCMUE).
+                </p>
+                <p>
+                  My work focuses on modeling human behavior, context-aware emotions, and classroom student engagement by combining facial cues, body posture, skeletal dynamics, and social-context reasoning through attention mechanisms, graph neural networks, and interpretable concept bottlenecks.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t-[1.5px] border-dashed flex flex-wrap gap-2" style="border-color: var(--hairline);">
+                <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-blue-wash); border-color: var(--border-ink); color: var(--ink);">Computer Vision</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-red-wash); border-color: var(--border-ink); color: var(--ink);">Affective Computing</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-ochre-wash); border-color: var(--border-ink); color: var(--ink);">Multimodal Learning</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink); color: var(--ink);">Student Engagement</span>
+                <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-sage-wash); border-color: var(--border-ink); color: var(--ink);">Interpretable AI</span>
+              </div>
+            </div>
+
+            <!-- Education & Lab Ledger -->
+            <div class="sketch-sheet p-6 sm:p-7">
+              <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-5 h-5" style="color: var(--marker-blue);"></i>
+                <span>Education &amp; Laboratory Affiliation</span>
+              </h3>
+
+              <div class="space-y-3.5">
+                <div class="flex items-start gap-3.5 p-4 rounded-xl border-[1.5px]" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center shrink-0"
+                       style="background: var(--marker-blue-wash); border-color: var(--border-ink); color: var(--marker-blue);">
+                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h4 class="font-bold text-sm sm:text-base">Research Member — VITA Lab</h4>
+                      <a href="https://vitalab.hcmue.edu.vn/" target="_blank" rel="noopener noreferrer"
+                         class="font-mono-code text-[11px] px-2 py-0.5 rounded border inline-flex items-center gap-1 hover:underline"
+                         style="background: var(--paper-card); border-color: var(--border-ink); color: var(--marker-blue);">
+                        vitalab.hcmue.edu.vn <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                    <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">
+                      Vision, Intelligence and Affective Computing Laboratory · Ho Chi Minh City University of Education (HCMUE)
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5 p-4 rounded-xl border-[1.5px]" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center shrink-0"
+                       style="background: var(--marker-ochre-wash); border-color: var(--border-ink); color: var(--marker-ochre);">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm sm:text-base">Master of Science (M.Sc.) — Graduated</h4>
+                    <p class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-secondary);">Ho Chi Minh City University of Education (HCMUE)</p>
+                    <p class="text-xs mt-1 italic" style="color: var(--ink-muted);">
+                      Thesis focus: Multimodal Deep Learning for Student Engagement Recognition in Traditional Classrooms
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5 p-4 rounded-xl border-[1.5px]" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                  <div class="w-9 h-9 rounded-lg border-[1.5px] flex items-center justify-center shrink-0"
+                       style="background: var(--paper-card); border-color: var(--border-ink); color: var(--ink);">
+                    <i data-lucide="book-marked" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm sm:text-base">Bachelor of Science (B.Sc.) — Graduated</h4>
+                    <p class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-secondary);">Ho Chi Minh City University of Education (HCMUE)</p>
+                    <p class="text-xs mt-1 italic" style="color: var(--ink-muted);">
+                      Faculty of Information Technology · Computer Science &amp; AI Foundations
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Technical Stack Sheet -->
+          <div class="lg:col-span-5 sketch-sheet p-6 sm:p-7 self-start">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b-[1.5px] border-dashed" style="border-color: var(--hairline);">
+              <h3 class="text-lg font-bold flex items-center gap-2">
+                <i data-lucide="cpu" class="w-5 h-5" style="color: var(--marker-red);"></i>
+                <span>Technical Stack</span>
+              </h3>
+              <span class="font-hand text-base" style="color: var(--ink-muted);">daily kit</span>
+            </div>
+
+            <div class="space-y-5">
+              <div>
+                <div class="text-[11px] font-mono-code uppercase tracking-wider mb-2" style="color: var(--ink-muted);">Core Languages</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-blue-wash); border-color: var(--border-ink);">Python</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">C++</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">LaTeX</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-mono-code uppercase tracking-wider mb-2" style="color: var(--ink-muted);">Deep Learning &amp; Vision</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-red-wash); border-color: var(--border-ink);">PyTorch</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">TensorFlow</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Keras</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">OpenCV</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Scikit-learn</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-ochre-wash); border-color: var(--border-ink);">CLIP ViT</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--marker-ochre-wash); border-color: var(--border-ink);">GAT / ST-GCN</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">YOLO-Pose</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-mono-code uppercase tracking-wider mb-2" style="color: var(--ink-muted);">Scientific &amp; Engineering</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">NumPy &amp; Pandas</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Matplotlib</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Flask</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Qt5</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Google Colab</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">PyCharm</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono-code border" style="background: var(--paper-inset); border-color: var(--border-ink);">Jupyter Notebook</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CURRENT RESEARCH DIRECTIONS (ONGOING ONLY — NO BENCHMARKS) -->
+    <section id="research" class="py-12 sm:py-16 px-4 sm:px-6 border-t-[1.5px]" style="border-color: var(--hairline);">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <div class="font-mono-code text-xs uppercase tracking-[0.18em]" style="color: var(--marker-red);">02 / Core Research Focus</div>
+            <h2 class="font-bold mt-1.5" style="font-size: clamp(1.65rem, 3.2vw, 2.25rem);">Current Research Directions</h2>
+          </div>
+
+          <!-- Tinycharts-Style Category Filter Row -->
+          <div class="inline-flex flex-nowrap items-center gap-2 max-w-full overflow-x-auto no-scrollbar pb-1" role="tablist">
+            <button type="button" class="research-tab btn-ink px-3.5 py-1.5 text-xs sm:text-sm whitespace-nowrap shrink-0" data-tab="multimodal" role="tab" aria-selected="true">Multimodal Engagement</button>
+            <button type="button" class="research-tab btn-ink px-3.5 py-1.5 text-xs sm:text-sm whitespace-nowrap shrink-0" data-tab="cbm" role="tab" aria-selected="false">Interpretable CBMs</button>
+            <button type="button" class="research-tab btn-ink px-3.5 py-1.5 text-xs sm:text-sm whitespace-nowrap shrink-0" data-tab="survey" role="tab" aria-selected="false">Engagement Survey</button>
+          </div>
+        </div>
+
+        <div id="research-panel" class="sketch-sheet p-6 sm:p-8"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PUBLICATIONS (SINGLE-COLUMN FULL-WIDTH SHEETS + LIVE SYNC) -->
+    <section id="publications" class="py-12 sm:py-16 px-4 sm:px-6 border-t-[1.5px]" style="border-color: var(--hairline);">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col gap-5 mb-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono-code text-xs uppercase tracking-[0.18em]" style="color: var(--marker-red);">03 / Publications</div>
+              <h2 class="font-bold mt-1.5" style="font-size: clamp(1.65rem, 3.2vw, 2.25rem);">Peer-Reviewed Journal Articles</h2>
+            </div>
+
+            <!-- Read-Only Live Sync Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="sync-status-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono-code border-[1.5px]"
+                   style="background: var(--paper-card); border-color: var(--border-ink); color: var(--ink-secondary);">
+                <span id="sync-dot" class="w-2 h-2 rounded-full" style="background: var(--marker-sage);"></span>
+                <span id="sync-status-text">Verified baseline loaded</span>
+              </div>
+
+              <button id="sync-live-btn" type="button" class="btn-ink px-3.5 py-1.5 text-xs font-mono-code">
+                <i id="sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Live Sync</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Year Filter Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--ink-muted);"></i>
+              <input id="pub-search" type="text"
+                     class="w-full pl-10 pr-4 py-2 rounded-lg text-sm border-[1.5px] outline-none font-mono-code"
+                     style="background: var(--paper-card); border-color: var(--border-ink); color: var(--ink); box-shadow: var(--shadow-sheet-sm);"
+                     placeholder="Search title, journal, author..." />
+            </div>
+
+            <div id="year-filters" class="inline-flex flex-nowrap items-center gap-1.5 max-w-full overflow-x-auto no-scrollbar pb-1 self-start sm:self-auto">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Single-Column Full-Width Publications List -->
+        <div id="publications-list" class="space-y-7"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CITATIONS CHART & COLLABORATORS -->
+    <section id="metrics" class="py-12 sm:py-16 px-4 sm:px-6 border-t-[1.5px]" style="border-color: var(--hairline);">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8">
+          <div class="font-mono-code text-xs uppercase tracking-[0.18em]" style="color: var(--marker-red);">04 / Academic Impact</div>
+          <h2 class="font-bold mt-1.5" style="font-size: clamp(1.65rem, 3.2vw, 2.25rem);">Citation Growth &amp; Research Network</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Citations per Year Chart -->
+          <div class="lg:col-span-7 sketch-sheet p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b-[1.5px] border-dashed" style="border-color: var(--hairline);">
+              <div>
+                <h3 class="text-lg font-bold">Citations per Year</h3>
+                <p id="chart-subtitle" class="text-xs font-mono-code mt-0.5" style="color: var(--ink-muted);">
+                  Verified from Google Scholar · Total: 46 citations
+                </p>
+              </div>
+              <a href="https://scholar.google.com/citations?user=SxsRYQQAAAAJ&hl=vi" target="_blank" rel="noopener noreferrer"
+                 class="btn-ink px-3 py-1 text-xs font-mono-code">
+                <span>Google Scholar</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <div class="relative h-64">
+              <canvas id="citation-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Collaborators Ledger -->
+          <div class="lg:col-span-5 sketch-sheet p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-lg font-bold flex items-center gap-2">
+                <i data-lucide="users" class="w-5 h-5" style="color: var(--marker-blue);"></i>
+                <span>Research Collaborators</span>
+              </h3>
+              <span class="font-hand text-base" style="color: var(--ink-muted);">co-authors</span>
+            </div>
+            <p class="text-xs font-mono-code mb-4" style="color: var(--ink-muted);">Co-author network on Google Scholar</p>
+            <div class="space-y-2.5" id="coauthors-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONNECT & FOOTER -->
+    <section id="connect" class="py-12 sm:py-16 px-4 sm:px-6 border-t-[1.5px]" style="border-color: var(--hairline);">
+      <div class="max-w-5xl mx-auto">
+        <div class="sketch-sheet p-7 sm:p-11 text-center">
+          <div class="font-mono-code text-xs uppercase tracking-[0.18em]" style="color: var(--marker-red);">05 / Connect &amp; Collaborate</div>
+          <h2 class="font-bold mt-2 max-w-2xl mx-auto" style="font-size: clamp(1.55rem, 3.2vw, 2.2rem);">
+            Open to AI Research, Computer Vision &amp; Academic Collaborations
+          </h2>
+          <p class="mt-3 text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style="color: var(--ink-secondary);">
+            Feel free to reach out via email or connect on Google Scholar, LinkedIn, GitHub, and Facebook to discuss research ideas, open-source projects, or academic collaborations.
+          </p>
+
+          <!-- Copyable Email Bar -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <a href="mailto:nguyendatminhvn@gmail.com" class="btn-ink btn-ink-primary px-5 py-2.5 text-sm font-mono-code">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>nguyendatminhvn@gmail.com</span>
+            </a>
+            <button id="copy-email-btn" type="button" class="btn-ink px-4 py-2.5 text-sm font-mono-code">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+            <a href="https://vitalab.hcmue.edu.vn/" target="_blank" rel="noopener noreferrer" class="btn-ink px-4 py-2 text-sm">
+              <i data-lucide="flask-conical" class="w-4 h-4"></i>
+              <span>VITA Lab</span>
+            </a>
+            <a href="https://scholar.google.com/citations?user=SxsRYQQAAAAJ&hl=vi" target="_blank" rel="noopener noreferrer" class="btn-ink px-4 py-2 text-sm">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span>Google Scholar</span>
+            </a>
+            <a href="https://www.linkedin.com/in/datminhnguyen/" target="_blank" rel="noopener noreferrer" class="btn-ink px-4 py-2 text-sm">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/deadwishmen" target="_blank" rel="noopener noreferrer" class="btn-ink px-4 py-2 text-sm">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.facebook.com/ndm2k2" target="_blank" rel="noopener noreferrer" class="btn-ink px-4 py-2 text-sm">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="mt-8 pb-6 text-center text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-between gap-2 px-1" style="color: var(--ink-muted);">
+          <div class="font-mono-code">© 2026 Minh Nguyen (Nguyễn Đạt Minh) · VITA Lab, HCMUE</div>
+          <div class="font-hand text-base">Drawn on warm paper · inspired by hand-inked interactive sheets.</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="md:hidden fixed bottom-3 inset-x-3 z-50 mobile-dock rounded-xl px-2 py-1.5 grid grid-cols-5 gap-1" id="mobile-dock" aria-label="Mobile quick navigation">
+    <a href="#hero" class="mobile-dock-link active" data-section="hero">
+      <i data-lucide="home" class="w-4 h-4"></i>
+      <span>Home</span>
+    </a>
+    <a href="#about" class="mobile-dock-link" data-section="about">
+      <i data-lucide="user" class="w-4 h-4"></i>
+      <span>About</span>
+    </a>
+    <a href="#research" class="mobile-dock-link" data-section="research">
+      <i data-lucide="compass" class="w-4 h-4"></i>
+      <span>Research</span>
+    </a>
+    <a href="#publications" class="mobile-dock-link" data-section="publications">
+      <i data-lucide="book-open" class="w-4 h-4"></i>
+      <span>Papers</span>
+    </a>
+    <a href="#connect" class="mobile-dock-link" data-section="connect">
+      <i data-lucide="mail" class="w-4 h-4"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- BibTeX Modal -->
+  <div id="bibtex-modal" class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center p-4"
+       style="background: rgba(20, 23, 31, 0.62);" role="dialog" aria-modal="true" aria-labelledby="bibtex-modal-title">
+    <div class="modal-card sketch-sheet w-full max-w-xl p-6">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--marker-red);">BibTeX Citation</span>
+          <h3 id="bibtex-modal-title" class="text-lg font-bold mt-1">Cite Publication</h3>
+        </div>
+        <button id="bibtex-close" type="button" class="btn-ink w-9 h-9" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <pre id="bibtex-content" class="font-mono-code text-xs sm:text-[13px] p-4 rounded-lg overflow-x-auto leading-relaxed border-[1.5px]"
+           style="background: var(--paper-inset); border-color: var(--border-ink); color: var(--ink);"></pre>
+
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="bibtex-copy" type="button" class="btn-ink btn-ink-primary px-5 py-2 text-sm font-mono-code">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy BibTeX</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Publication Image Lightbox Modal -->
+  <div id="image-lightbox" class="modal-backdrop fixed inset-0 z-[85] flex items-center justify-center p-4"
+       style="background: rgba(20, 23, 31, 0.78);" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="modal-card sketch-sheet relative w-full max-w-3xl overflow-hidden">
+      <button id="lightbox-close" type="button" class="btn-ink absolute top-3 right-3 z-10 w-9 h-9" aria-label="Close image preview">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain" style="background: var(--paper-inset);" />
+      <div class="px-5 py-3 border-t-[1.5px]" style="border-color: var(--border-ink);">
+        <p id="lightbox-caption" class="text-sm font-semibold"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" type="button" class="btn-ink fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 w-10 h-10" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-mono-code border-[1.5px] flex items-center gap-2 whitespace-nowrap"
+       style="background: var(--paper-card); border-color: var(--border-ink); color: var(--ink); box-shadow: var(--shadow-sheet);">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: var(--marker-sage);"></i>
+    <span id="toast-message">Done!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED DATA & PLAYABLE STATECHART SPECIFICATION
+    // =========================================================================
+    const TERM_NOTES = {
+      mcfa: {
+        title: "mCFA (Multi-modal Cross-Fusion Attention)",
+        desc: "A two-level context-aware emotion recognition framework combining cross-attention and adaptive modality fusion across facial, bodily, and contextual cues."
+      },
+      gat: {
+        title: "Social Context GAT (v₀ Query Node)",
+        desc: "A Graph Attention Network modeling classroom peer interactions around the target learner's body representation as the central query node v₀."
+      },
+      cbm: {
+        title: "Concept Bottleneck Models (CBM)",
+        desc: "A two-stage interpretable architecture that maps visual and temporal cues to human-understandable concepts (pose, act, obj, int, emo) before predicting engagement."
+      }
+    };
+
+    const BASELINE_PUBLICATIONS = [
+      {
+        id: "pub-2026-mcfa",
+        journalMeta: {
+          quartile: "Q2",
+          tierTone: "gold",
+          indexing: "Scopus · WoS (ESCI)",
+          publisher: "Springer",
+          metrics: "IF 1.5 · SJR 0.432",
+          category: "Computer Networks & Communications (Q2) · AI & HCI",
+          issn: "2524-521X"
+        },
+        year: 2026,
+        title: "Attention mechanisms for context-aware emotion recognition",
+        authors: "Hung Nguyen, Nha Tran, Minh Nguyen, Phi Ta, Hien D. Nguyen",
+        venue: "CCF Transactions on Pervasive Computing and Interaction, Vol. 8(2), pp. 253–269 (Springer)",
+        doi: "10.1007/s42486-025-00216-w",
+        url: "https://www.semanticscholar.org/paper/Attention-mechanisms-for-context-aware-emotion-Nguyen-Tran/4dfc1753bf9290b847d661f42b0d9504fddb29d3",
+        citations: 5,
+        tags: ["Affective Computing", "Multimodal", "Cross-Attention"],
+        source: "Google Scholar",
+        abstract: "Proposes mCFA, a context-aware emotion recognition model integrating facial, body, and contextual cues via a two-level attention mechanism: cross-attention modules learn inter-modality interactions while adaptive fusion weights each modality dynamically, demonstrating robustness under occlusion or missing visual cues.",
+        bibtex: `@article{nguyen2026attention,
+  title={Attention mechanisms for context-aware emotion recognition},
+  author={Nguyen, Hung and Tran, Nha and Nguyen, Minh and Ta, Phi and Nguyen, Hien D.},
+  journal={CCF Transactions on Pervasive Computing and Interaction},
+  volume={8},
+  number={2},
+  pages={253--269},
+  year={2026},
+  publisher={Springer},
+  doi={10.1007/s42486-025-00216-w}
+}`
+      },
+      {
+        id: "pub-2025-appint",
+        journalMeta: {
+          quartile: "Q2",
+          tierTone: "gold",
+          indexing: "SCIE · Scopus",
+          publisher: "Springer",
+          metrics: "IF 3.5 · SJR 0.889",
+          category: "Artificial Intelligence (Q2 · #120/434 SJR)",
+          issn: "0924-669X"
+        },
+        year: 2025,
+        title: "Empowering classroom behavior recognition through hybrid spatial-temporal feature fusion",
+        authors: "Hung Nguyen, Nha Tran, Minh Nguyen, Hien D. Nguyen",
+        venue: "Applied Intelligence, Vol. 55(12), Article 863 (Springer)",
+        doi: "",
+        url: "https://www.researchgate.net/publication/393614282_Empowering_classroom_behavior_recognition_through_hybrid_spatial-temporal_feature_fusion",
+        citations: 11,
+        tags: ["Computer Vision", "Swin Transformer", "Skeleton LSTM"],
+        source: "Google Scholar",
+        abstract: "Presents a hybrid approach combining Swin Transformer for RGB video frames and skeleton-based LSTM networks to capture spatial-temporal features for recognizing classroom behaviors (reading, writing, sleeping, raising hands), supported by a multimodal RGB and skeleton dataset.",
+        bibtex: `@article{nguyen2025empowering,
+  title={Empowering classroom behavior recognition through hybrid spatial-temporal feature fusion},
+  author={Nguyen, Hung and Tran, Nha and Nguyen, Minh and Nguyen, Hien D.},
+  journal={Applied Intelligence},
+  volume={55},
+  number={12},
+  pages={863},
+  year={2025},
+  publisher={Springer}
+}`
+      },
+      {
+        id: "pub-2023-iaeng",
+        journalMeta: {
+          quartile: "Q3",
+          tierTone: "blue",
+          indexing: "Scopus · EI Compendex",
+          publisher: "IAENG",
+          metrics: "SJR Q3 · h-index 32",
+          category: "Computer Science (Q3)",
+          issn: "1819-9224"
+        },
+        year: 2023,
+        title: "Recognition of student behavior through actions in the classroom",
+        authors: "Nha Tran, Hung Nguyen, H. Luong, Minh Nguyen, K. Luong, H. Tran",
+        venue: "IAENG International Journal of Computer Science, Vol. 50(3), pp. 1031–1041",
+        doi: "",
+        url: "https://scholar.google.com/citations?user=SxsRYQQAAAAJ&hl=vi",
+        citations: 19,
+        tags: ["Computer Vision", "Action Recognition", "Classroom AI"],
+        source: "Google Scholar",
+        abstract: "Investigates automated recognition of student behaviors through classroom action analysis, providing a practical foundation for monitoring learner engagement and supporting data-informed teaching adjustments.",
+        bibtex: `@article{tran2023recognition,
+  title={Recognition of student behavior through actions in the classroom},
+  author={Tran, Nha and Nguyen, Hung and Luong, H. and Nguyen, Minh and Luong, K. and Tran, H.},
+  journal={IAENG International Journal of Computer Science},
+  volume={50},
+  number={3},
+  pages={1031--1041},
+  year={2023}
+}`
+      },
+      {
+        id: "pub-2023-cheating",
+        journalMeta: {
+          quartile: "Q3",
+          tierTone: "blue",
+          indexing: "Scopus (2023)",
+          publisher: "IAES",
+          metrics: "SJR Q3 (2023) · h-index 50",
+          category: "Electrical Engineering & Computer Science",
+          issn: "2502-4760"
+        },
+        year: 2023,
+        title: "Exploring the potential of skeleton and machine learning in classroom cheating detection",
+        authors: "Nha Tran, Minh Nguyen, Tri Le, Tuong Huynh, Tinh Nguyen, Tuan Nguyen",
+        venue: "Indonesian Journal of Electrical Engineering and Computer Science, Vol. 32(3), pp. 1533–1544",
+        doi: "10.11591/ijeecs.v32.i3.pp1533-1544",
+        url: "https://www.researchgate.net/publication/376124953_Exploring_the_potential_of_skeleton_and_machine_learning_in_classroom_cheating_detection",
+        citations: 5,
+        tags: ["YOLO-Pose", "Skeleton", "Ac-LSTM"],
+        source: "Google Scholar",
+        abstract: "Applies YOLO-Pose multi-person 2D skeletal keypoint extraction alongside classical ML classifiers (SVM, DT, RF, XGBoost) and Ac-LSTM for real-time exam cheating detection on a multi-angle simulated paper-based exam dataset.",
+        bibtex: `@article{tran2023exploring,
+  title={Exploring the potential of skeleton and machine learning in classroom cheating detection},
+  author={Tran, Nha and Nguyen, Minh and Le, Tri and Huynh, Tuong and Nguyen, Tinh and Nguyen, Tuan},
+  journal={Indonesian Journal of Electrical Engineering and Computer Science},
+  volume={32},
+  number={3},
+  pages={1533--1544},
+  year={2023},
+  doi={10.11591/ijeecs.v32.i3.pp1533-1544}
+}`
+      }
+    ];
+
+    const RESEARCH_TABS = {
+      multimodal: {
+        badge: "Ongoing Direction 01",
+        title: "Multimodal Classroom Student Engagement Recognition",
+        desc: "Investigating end-to-end multimodal architectures for understanding learner engagement in authentic traditional classroom settings where occlusion, crowding, and subtle behavioral cues are common.",
+        workstreams: [
+          { label: "Multi-Cue Representation", detail: "Integrating body posture, facial semantics (CLIP ViT), skeletal motion sequences, and region-level visual features." },
+          { label: "Social Context Modeling", detail: "Constructing classroom interaction graphs via Graph Attention Networks (GAT) and 3-Branch ST-GCNs to capture peer-to-peer behavioral dynamics." },
+          { label: "Ordinal & Auxiliary Learning", detail: "Designing ordinal engagement objectives coupled with auxiliary behavior and emotion supervision for stable representation learning." }
+        ],
+        pills: ["Multimodal Fusion", "Social Context GAT", "ST-GCN", "Ordinal Learning", "Classroom AI"]
+      },
+      cbm: {
+        badge: "Ongoing Direction 02",
+        title: "Interpretable Engagement Recognition via Concept Bottleneck Models",
+        desc: "Building transparent, human-auditable engagement recognition pipelines that explain predictions through explicit behavioral concepts rather than opaque end-to-end embeddings.",
+        workstreams: [
+          { label: "Two-Stage Concept Bottleneck", detail: "Separating concept encoding (pose, action, object, interaction, and emotion cues) from downstream engagement inference to prevent information leakage." },
+          { label: "Test-Time Concept Intervention", detail: "Enabling educators or domain experts to inspect and adjust predicted behavioral concepts interactively at inference time." },
+          { label: "Visually Grounded Concepts", detail: "Exploring grounded concept discovery alternatives including Sparse Autoencoders (DN-CBM) and patch-level visually grounded CBMs (VLG-CBM, Proto-CBM)." }
+        ],
+        pills: ["Concept Bottleneck Models", "Test-Time Intervention", "DN-CBM", "VLG-CBM", "Explainable AI"]
+      },
+      survey: {
+        badge: "Ongoing Direction 03",
+        title: "Vision-Based Student Engagement Recognition Survey",
+        desc: "Authoring a comprehensive literature survey systematically organizing recent vision-based student engagement research and outlining open challenges for next-generation educational AI.",
+        workstreams: [
+          { label: "4-Branch Representation Taxonomy", detail: "Categorizing methods across Engineered Cues, Deep Spatial, Deep Spatio-Temporal, and Vision-Language Representations." },
+          { label: "Datasets & Evaluation Protocols", detail: "Reviewing classroom and online learning benchmarks, annotation protocols, and construct-valid evaluation criteria." },
+          { label: "Future Research Frontiers", detail: "Charting directions in uncertainty-aware modeling, evidence-grounded interpretability, multi-scale context, and responsible classroom deployment." }
+        ],
+        pills: ["Representation Taxonomy", "Vision-Language Models", "Benchmarks & Protocols", "Responsible AI"]
+      }
+    };
+
+    const COAUTHORS = [
+      { name: "Tran Thanh Nha", role: "Ho Chi Minh City University of Education (HCMUE)" },
+      { name: "Nguyen Viet Hung", role: "Dean of Faculty of IT, HCMUE" },
+      { name: "Hien D. Nguyen", role: "Assoc. Prof., UIT — VNU-HCM" },
+      { name: "Phi Ta", role: "Ho Chi Minh City University of Education (HCMUE)" },
+      { name: "Lê Công Trí", role: "University of Information Technology (UIT)" },
+      { name: "Đoàn Minh Trí", role: "HCM City Univ. of Technology & Education (HCMUTE)" },
+      { name: "Nguyen Hong Thao Nguyen", role: "Ho Chi Minh City University of Education (HCMUE)" }
+    ];
+
+    // Real Statechart & Automated Typewriter Spec for the Research Desk Sheet
+    const DESK_STATES = {
+      read: {
+        id: "READING",
+        mode: "is-reading",
+        thought: '"Checking Eq. (4) & ablation..."',
+        screenTitle: "paper_notes.md",
+        highlights: [true, false, false],
+        lines: [
+          "# Paper: Attention & CBM",
+          "- Multimodal fusion (mCFA)",
+          "- Social Context GAT v0",
+          "- Concept bottleneck cues",
+          "> Reading Section 3.2..."
+        ],
+        status: "State: READING — Studying the open two-column paper and checking Eq. (4)."
+      },
+      annotate: {
+        id: "ANNOTATING",
+        mode: "is-reading",
+        thought: '"Highlighting key paper insights!"',
+        screenTitle: "literature_review.tex",
+        highlights: [true, true, true],
+        lines: [
+          "% Highlighted takeaways",
+          "\textbf{Key:} joint pose+face",
+          "\cite{nguyen2026attention}",
+          "-> align with ViMELD cues",
+          "> Margin notes updated."
+        ],
+        status: "State: ANNOTATING — Highlighting key passages, figures, and equations on the paper."
+      },
+      type: {
+        id: "TYPING",
+        mode: "is-typing",
+        thought: '"Typing PyTorch & LaTeX draft..."',
+        screenTitle: "train_cbm.py",
+        highlights: [false, true, false],
+        lines: [
+          "$ python train_cbm.py",
+          "z = encode(face, pose)",
+          "c = concept_head(z)",
+          "y = engage_clf(c)",
+          "> Typing experiment script..."
+        ],
+        status: "State: TYPING — Automated keyboard typing active: coding PyTorch prototype & LaTeX draft."
+      },
+      sip: {
+        id: "SAVED",
+        mode: "is-typing",
+        thought: '"Notes saved — quick coffee sip!"',
+        screenTitle: "git_log.sh",
+        highlights: [true, true, true],
+        lines: [
+          "$ git add notes/ train.py",
+          "$ git commit -m 'paper+cbm'",
+          "[main 8a4c2f] 2 files saved",
+          "# Next: check next paper",
+          "> Ready for next iteration!"
+        ],
+        status: "State: SAVED — Draft & experiment notes committed; taking a quick coffee sip."
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & HELPERS
+    // =========================================================================
+    const state = {
+      theme: "light",
+      pubFilter: "all",
+      pubQuery: "",
+      expandedPubs: new Set(["pub-2026-mcfa"]),
+      activeResearchTab: "multimodal",
+      activeBibtexId: null,
+      publications: [],
+      isSyncing: false,
+      scState: "TYPING",
+      scEventKey: "type",
+      scAutoOn: true,
+      scPlayTimer: null,
+      scTypeTimer: null
+    };
+
+    let citationChart = null;
+    let toastTimer = null;
+
+    function savePref(key, value) {
+      try { localStorage.setItem(key, value); } catch (_) {}
+    }
+    function loadPref(key, fallback) {
+      try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+    }
+
+    function normalizeTitle(t) {
+      return (t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function mergePublications(existingList, incomingList) {
+      const merged = existingList.map((p) => ({ ...p }));
+      incomingList.forEach((inc) => {
+        const incNorm = normalizeTitle(inc.title);
+        const match = merged.find((m) =>
+          (inc.doi && m.doi && m.doi.toLowerCase() === inc.doi.toLowerCase()) ||
+          normalizeTitle(m.title) === incNorm
+        );
+        if (match) {
+          if (typeof inc.citations === "number" && inc.citations > (match.citations || 0)) {
+            match.citations = inc.citations;
+          }
+          if (!match.doi && inc.doi) match.doi = inc.doi;
+        } else if (inc.title) {
+          merged.push({ ...inc });
+        }
+      });
+      merged.sort((a, b) => (b.year || 0) - (a.year || 0));
+      return merged;
+    }
+
+    function buildBibtex({ title, authors, venue, year, doi }) {
+      const key = `nguyen${year || 2026}${(title || "paper").toLowerCase().replace(/[^a-z]/g, "").slice(0, 8)}`;
+      return `@article{${key},
+  title={${title || ""}},
+  author={${authors || "Minh Nguyen"}},
+  journal={${venue || ""}},
+  year={${year || 2026}}${doi ? `,\n  doi={${doi}}` : ""}
+}`;
+    }
+
+    // =========================================================================
+    // 3. RESEARCH DESK STATECHART & TYPING AUTOMATION CONTROLLER
+    // =========================================================================
+    function startTypewriterAnimation(lines) {
+      if (state.scTypeTimer) {
+        clearInterval(state.scTypeTimer);
+        state.scTypeTimer = null;
+      }
+      const lineEls = [
+        document.getElementById("desk-code-1"),
+        document.getElementById("desk-code-2"),
+        document.getElementById("desk-code-3"),
+        document.getElementById("desk-code-4"),
+        document.getElementById("desk-code-5")
+      ];
+      const cursorRect = document.getElementById("desk-cursor-rect");
+      if (!lineEls[0]) return;
+
+      // Show first 4 lines cleanly and type the active 5th prompt line char-by-char,
+      // plus progressive reveal on line 3 & 4 for lively automation feel.
+      lineEls[0].textContent = lines[0] || "";
+      lineEls[1].textContent = lines[1] || "";
+      lineEls[2].textContent = "";
+      lineEls[3].textContent = "";
+      lineEls[4].textContent = "";
+
+      const targets = [
+        { el: lineEls[2], text: lines[2] || "", y: 119 },
+        { el: lineEls[3], text: lines[3] || "", y: 135 },
+        { el: lineEls[4], text: lines[4] || "", y: 153 }
+      ];
+
+      let lineIdx = 0;
+      let charIdx = 0;
+
+      state.scTypeTimer = setInterval(() => {
+        if (lineIdx >= targets.length) {
+          clearInterval(state.scTypeTimer);
+          state.scTypeTimer = null;
+          return;
+        }
+        const cur = targets[lineIdx];
+        charIdx += 1;
+        cur.el.textContent = cur.text.slice(0, charIdx);
+        if (cursorRect) {
+          const approxX = Math.min(614, 450 + charIdx * 5.75);
+          cursorRect.setAttribute("x", String(approxX));
+          cursorRect.setAttribute("y", String(cur.y));
+        }
+        if (charIdx >= cur.text.length) {
+          lineIdx += 1;
+          charIdx = 0;
+        }
+      }, 42);
+    }
+
+    function applyDeskState(eventKey) {
+      const spec = DESK_STATES[eventKey];
+      if (!spec) return;
+      state.scEventKey = eventKey;
+      state.scState = spec.id;
+
+      const svg = document.getElementById("research-desk-svg");
+      if (svg) {
+        svg.classList.remove("is-typing", "is-reading");
+        svg.classList.add(spec.mode);
+      }
+
+      const thoughtEl = document.getElementById("desk-thought-text");
+      if (thoughtEl) thoughtEl.textContent = spec.thought;
+
+      const titleEl = document.getElementById("desk-screen-title");
+      if (titleEl) titleEl.textContent = spec.screenTitle;
+
+      ["hl-1", "hl-2", "hl-3"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("is-lit", Boolean(spec.highlights[i]));
+      });
+
+      document.querySelectorAll(".sc-event-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-event") === eventKey);
+      });
+
+      const dot = document.getElementById("sc-status-dot");
+      const text = document.getElementById("sc-status-text");
+      const badge = document.getElementById("sc-logic-state-badge");
+      if (dot) {
+        dot.style.background =
+          spec.id === "SAVED"
+            ? "var(--marker-sage)"
+            : spec.id === "READING" || spec.id === "ANNOTATING"
+              ? "var(--marker-red)"
+              : "var(--marker-blue)";
+      }
+      if (text) text.textContent = spec.status;
+      if (badge) badge.textContent = `current: ${spec.id}`;
+
+      startTypewriterAnimation(spec.lines);
+    }
+
+    function updateAutoButtonUI() {
+      const label = document.getElementById("sc-play-label");
+      const btn = document.getElementById("sc-play-all");
+      if (label) label.textContent = state.scAutoOn ? "Auto: ON" : "Auto: OFF";
+      if (btn) btn.classList.toggle("btn-ink-accent", state.scAutoOn);
+    }
+
+    function stopDeskAutoLoop() {
+      state.scAutoOn = false;
+      if (state.scPlayTimer) {
+        clearInterval(state.scPlayTimer);
+        state.scPlayTimer = null;
+      }
+      updateAutoButtonUI();
+    }
+
+    function startDeskAutoLoop() {
+      if (state.scPlayTimer) {
+        clearInterval(state.scPlayTimer);
+        state.scPlayTimer = null;
+      }
+      state.scAutoOn = true;
+      updateAutoButtonUI();
+      const seq = ["read", "annotate", "type", "sip"];
+      let idx = Math.max(0, seq.indexOf(state.scEventKey));
+      applyDeskState(seq[idx]);
+      state.scPlayTimer = setInterval(() => {
+        idx = (idx + 1) % seq.length;
+        applyDeskState(seq[idx]);
+      }, 4200);
+    }
+
+    function toggleDeskAutoLoop() {
+      if (state.scAutoOn) {
+        stopDeskAutoLoop();
+      } else {
+        startDeskAutoLoop();
+      }
+    }
+
+    function resetStatechart() {
+      stopDeskAutoLoop();
+      applyDeskState("read");
+    }
+
+    // =========================================================================
+    // 4. REAL-TIME PAPER SYNC (OPENALEX PUBLIC CORS API)
+    // =========================================================================
+    async function syncLivePapers(manual = false) {
+      if (state.isSyncing) return;
+      state.isSyncing = true;
+      const syncIcon = document.getElementById("sync-icon");
+      const statusText = document.getElementById("sync-status-text");
+      const statusDot = document.getElementById("sync-dot");
+
+      if (syncIcon) syncIcon.classList.add("spin-fast");
+      if (statusText) statusText.textContent = "Syncing live metadata...";
+      if (statusDot) statusDot.style.background = "var(--marker-blue)";
+
+      try {
+        const discovered = [];
+        const doiList = state.publications
+          .map((p) => p.doi)
+          .filter(Boolean)
+          .map((d) => `https://doi.org/${d.replace(/^https?:\/\/doi\.org\//i, "")}`);
+
+        if (doiList.length > 0) {
+          const doiFilter = encodeURIComponent(doiList.join("|"));
+          const res = await fetch(`https://api.openalex.org/works?filter=doi:${doiFilter}&per-page=25`);
+          if (res.ok) {
+            const json = await res.json();
+            (json.results || []).forEach((w) => {
+              const cleanDoi = (w.doi || "").replace(/^https?:\/\/doi\.org\//i, "");
+              discovered.push({
+                id: `oa-${w.id.split("/").pop()}`,
+                year: w.publication_year || 2026,
+                title: w.display_name || "",
+                authors: (w.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(", "),
+                venue: w.primary_location?.source?.display_name || "Journal Article",
+                doi: cleanDoi,
+                url: w.doi || w.id,
+                citations: typeof w.cited_by_count === "number" ? w.cited_by_count : 0,
+                tags: ["Live Synced", "OpenAlex"],
+                source: "OpenAlex Live",
+                abstract: "Indexed live via OpenAlex academic metadata API.",
+                bibtex: buildBibtex({
+                  title: w.display_name,
+                  authors: (w.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(" and "),
+                  venue: w.primary_location?.source?.display_name || "Journal",
+                  year: w.publication_year || 2026,
+                  doi: cleanDoi
+                })
+              });
+            });
+          }
+        }
+
+        const searchRes = await fetch(
+          "https://api.openalex.org/works?search=classroom+behavior+emotion+recognition+Nha+Tran+Minh+Nguyen&per-page=10"
+        );
+        if (searchRes.ok) {
+          const sJson = await searchRes.json();
+          (sJson.results || []).forEach((w) => {
+            const authorNames = (w.authorships || []).map((a) => (a.author?.display_name || "").toLowerCase());
+            const hasMinh = authorNames.some((n) => n.includes("minh nguyen") || n.includes("dat minh") || n.includes("đạt minh"));
+            const hasGroup = authorNames.some((n) => n.includes("nha tran") || n.includes("hung nguyen") || n.includes("hien"));
+            if (hasMinh && hasGroup) {
+              const cleanDoi = (w.doi || "").replace(/^https?:\/\/doi\.org\//i, "");
+              discovered.push({
+                id: `oa-${w.id.split("/").pop()}`,
+                year: w.publication_year || 2026,
+                title: w.display_name || "",
+                authors: (w.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(", "),
+                venue: w.primary_location?.source?.display_name || "Academic Publication",
+                doi: cleanDoi,
+                url: w.doi || w.id,
+                citations: typeof w.cited_by_count === "number" ? w.cited_by_count : 0,
+                tags: ["OpenAlex Live", "Research"],
+                source: "OpenAlex Live",
+                abstract: "Discovered and synced automatically from OpenAlex real-time scholarly index.",
+                bibtex: buildBibtex({
+                  title: w.display_name,
+                  authors: (w.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(" and "),
+                  venue: w.primary_location?.source?.display_name || "Academic Publication",
+                  year: w.publication_year || 2026,
+                  doi: cleanDoi
+                })
+              });
+            }
+          });
+        }
+
+        const beforeCount = state.publications.length;
+        state.publications = mergePublications(state.publications, discovered);
+        const added = state.publications.length - beforeCount;
+
+        const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (statusText) statusText.textContent = `Live synced · ${nowTime}`;
+        if (statusDot) statusDot.style.background = "var(--marker-sage)";
+
+        renderYearFilters();
+        renderPublications();
+        if (manual) {
+          showToast(added > 0 ? `Synced live: ${added} new paper(s) added!` : "Publications are up to date (live synced)!");
+        }
+      } catch (_) {
+        if (statusText) statusText.textContent = "Verified Scholar baseline";
+        if (statusDot) statusDot.style.background = "var(--marker-ochre)";
+        if (manual) {
+          showToast("Live API unavailable — showing verified publications.");
+        }
+      } finally {
+        state.isSyncing = false;
+        if (syncIcon) syncIcon.classList.remove("spin-fast");
+      }
+    }
+
+    // =========================================================================
+    // 5. THEME & RENDERERS
+    // =========================================================================
+    function applyTheme(theme, notify = false) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      savePref("mn_tinycharts_theme", theme);
+
+      const iconEl = document.getElementById("theme-icon");
+      if (iconEl) {
+        iconEl.setAttribute("data-lucide", theme === "dark" ? "sun" : "moon");
+        if (window.lucide) window.lucide.createIcons();
+      }
+      updateChartTheme();
+      renderResearchTab();
+      renderYearFilters();
+      if (notify) {
+        showToast(theme === "dark" ? "Switched to Dark Blueprint Mode" : "Switched to Warm Cream Paper");
+      }
+    }
+
+    function renderResearchTab() {
+      const tabKey = state.activeResearchTab;
+      const data = RESEARCH_TABS[tabKey];
+      const container = document.getElementById("research-panel");
+
+      document.querySelectorAll(".research-tab").forEach((btn) => {
+        const isActive = btn.getAttribute("data-tab") === tabKey;
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.classList.toggle("is-active", isActive);
+      });
+
+      const badgeColors = [
+        "var(--marker-blue-wash)",
+        "var(--marker-red-wash)",
+        "var(--marker-ochre-wash)"
+      ];
+
+      container.innerHTML = `
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-mono-code font-semibold border mb-3"
+                style="background: var(--marker-ochre-wash); border-color: var(--border-ink); color: var(--ink);">
+            ${data.badge}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold leading-snug">${data.title}</h3>
+          <p class="mt-2.5 text-sm sm:text-base leading-relaxed" style="color: var(--ink-secondary);">
+            ${data.desc}
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${data.workstreams.map((w, idx) => `
+              <div class="p-4 sm:p-5 rounded-xl border-[1.5px]" style="background: var(--paper-inset); border-color: var(--border-ink);">
+                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border font-semibold"
+                      style="background: ${badgeColors[idx % 3]}; border-color: var(--border-ink); color: var(--ink);">0${idx + 1}</span>
+                <h4 class="font-bold text-sm sm:text-base mt-2.5">${w.label}</h4>
+                <p class="text-xs sm:text-sm leading-relaxed mt-1.5" style="color: var(--ink-secondary);">${w.detail}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t-[1.5px] border-dashed" style="border-color: var(--hairline);">
+            ${data.pills.map((p) => `<span class="font-mono-code text-xs px-2.5 py-1 rounded-md border" style="background: var(--paper-card); border-color: var(--border-ink); color: var(--ink-secondary);">${p}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderYearFilters() {
+      const container = document.getElementById("year-filters");
+      if (!container) return;
+      const years = Array.from(new Set(state.publications.map((p) => String(p.year)))).sort((a, b) => Number(b) - Number(a));
+      const allOptions = ["all", ...years];
+
+      container.innerHTML = allOptions.map((yr) => {
+        const active = state.pubFilter === yr;
+        const label = yr === "all" ? "All" : yr;
+        return `
+          <button type="button" class="pub-filter btn-ink px-3 py-1 text-xs font-mono-code shrink-0 ${active ? "is-active" : ""}"
+                  data-year="${yr}">
+            ${label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function formatAuthors(authorsStr) {
+      return (authorsStr || "").replace(/(Minh Nguyen|Nguyễn Đạt Minh)/gi, "<strong>$1</strong>");
+    }
+
+    function renderPublications() {
+      const list = document.getElementById("publications-list");
+      const q = state.pubQuery.trim().toLowerCase();
+
+      const filtered = state.publications.filter((p) => {
+        const yearOk = state.pubFilter === "all" || String(p.year) === state.pubFilter;
+        if (!yearOk) return false;
+        if (!q) return true;
+        const m = p.journalMeta || {};
+        const hay = `${p.title} ${p.venue} ${(p.tags || []).join(" ")} ${p.authors} ${m.quartile || ""} ${m.indexing || ""} ${m.publisher || ""} ${m.category || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="sketch-sheet p-10 text-center font-mono-code text-sm" style="color: var(--ink-muted);">
+            No publications match your current filter.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map((pub) => {
+        const isOpen = state.expandedPubs.has(pub.id);
+        const m = pub.journalMeta || {};
+        const isTopTier = m.tierTone === "gold" || m.quartile === "Q1" || m.quartile === "Q2";
+        const quartileBg = isTopTier ? "var(--marker-ochre-wash)" : "var(--marker-blue-wash)";
+        const quartileColor = isTopTier ? "var(--marker-red)" : "var(--marker-blue)";
+
+        const headerStripHtml = `
+          <div class="px-5 sm:px-7 py-3 border-b-[1.5px] flex flex-wrap items-center justify-between gap-2.5"
+               style="background: var(--paper-inset); border-color: var(--border-ink);">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-md border-[1.5px]"
+                    style="background: var(--paper-card); color: var(--ink); border-color: var(--border-ink); box-shadow: var(--shadow-sheet-sm);">
+                ${pub.year}
+              </span>
+              ${m.quartile ? `
+                <span class="font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-md border-[1.5px] inline-flex items-center gap-1"
+                      style="background: ${quartileBg}; color: ${quartileColor}; border-color: var(--border-ink); box-shadow: var(--shadow-sheet-sm);">
+                  <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                  <span>${m.quartile}</span>
+                </span>
+              ` : ""}
+              ${m.indexing ? `
+                <span class="font-mono-code text-[11px] font-semibold px-2.5 py-0.5 rounded-md border"
+                      style="background: var(--paper-card); color: var(--ink); border-color: var(--border-ink);">
+                  ${m.indexing}
+                </span>
+              ` : ""}
+              ${m.publisher ? `
+                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border"
+                      style="background: var(--marker-sage-wash); color: var(--ink); border-color: var(--hairline);">
+                  ${m.publisher}
+                </span>
+              ` : ""}
+              ${pub.source ? `
+                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded border"
+                      style="background: var(--marker-blue-wash); border-color: var(--border-ink); color: var(--ink);">
+                  ${pub.source}
+                </span>
+              ` : ""}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${m.metrics ? `
+                <span class="font-mono-code text-[11px] font-medium px-2.5 py-0.5 rounded-md border"
+                      style="background: var(--paper-card); color: var(--ink-secondary); border-color: var(--hairline);">
+                  ${m.metrics}
+                </span>
+              ` : ""}
+              ${typeof pub.citations === "number" ? `
+                <span class="font-mono-code text-xs font-semibold px-2.5 py-0.5 rounded-md border-[1.5px]"
+                      style="background: var(--paper-card); color: var(--marker-red); border-color: var(--border-ink); box-shadow: var(--shadow-sheet-sm);">
+                  ${pub.citations} citations
+                </span>
+              ` : ""}
+            </div>
+          </div>
+        `;
+
+        return `
+          <article class="sketch-sheet sketch-sheet-interactive overflow-hidden flex flex-col">
+            ${headerStripHtml}
+            <div class="p-5 sm:p-7 flex-1 flex flex-col">
+              <h3 class="text-lg sm:text-xl font-bold leading-snug">
+                <a href="${pub.url || "https://scholar.google.com/citations?user=SxsRYQQAAAAJ&hl=vi"}" target="_blank" rel="noopener noreferrer"
+                   class="hover:underline decoration-2 underline-offset-4">
+                  ${pub.title}
+                </a>
+              </h3>
+
+              <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--ink-secondary);">${formatAuthors(pub.authors)}</p>
+              <p class="text-xs sm:text-sm italic mt-1.5 font-medium" style="color: var(--ink);">${pub.venue}</p>
+
+              ${(m.category || m.issn) ? `
+                <div class="mt-3 px-3 py-2 rounded-lg border border-dashed flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs font-mono-code"
+                     style="background: var(--paper-inset); border-color: var(--hairline); color: var(--ink-secondary);">
+                  ${m.category ? `<span><strong style="color: var(--ink);">Rank / Scope:</strong> ${m.category}</span>` : ""}
+                  ${m.issn ? `<span><strong style="color: var(--ink);">ISSN:</strong> ${m.issn}</span>` : ""}
+                  ${pub.doi ? `<span><strong style="color: var(--ink);">DOI:</strong> ${pub.doi}</span>` : ""}
+                </div>
+              ` : ""}
+
+              <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t-[1.5px] border-dashed" style="border-color: var(--hairline);">
+                <div class="flex flex-wrap gap-1.5">
+                  ${(pub.tags || []).map((t) => `<span class="text-xs font-mono-code px-2.5 py-0.5 rounded border" style="background: var(--paper-inset); border-color: var(--hairline); color: var(--ink-secondary);">${t}</span>`).join("")}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" class="toggle-abstract btn-ink px-3 py-1.5 text-xs font-mono-code" data-pub-id="${pub.id}">
+                    <i data-lucide="${isOpen ? "chevron-up" : "chevron-down"}" class="w-3.5 h-3.5"></i>
+                    <span>${isOpen ? "Hide Abstract" : "Read Abstract"}</span>
+                  </button>
+                  <button type="button" class="open-bibtex btn-ink px-3 py-1.5 text-xs font-mono-code" data-pub-id="${pub.id}">
+                    <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+                    <span>Cite BibTeX</span>
+                  </button>
+                  <a href="${pub.url || "https://scholar.google.com/citations?user=SxsRYQQAAAAJ&hl=vi"}" target="_blank" rel="noopener noreferrer"
+                     class="btn-ink px-3 py-1.5 text-xs font-mono-code">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Paper</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="abstract-panel ${isOpen ? "open" : ""}" id="abs-${pub.id}">
+                <div>
+                  <div class="mt-4 p-4 rounded-lg text-xs sm:text-sm leading-relaxed border-[1.5px]"
+                       style="background: var(--paper-inset); border-color: var(--border-ink); color: var(--ink-secondary);">
+                    ${pub.abstract || "Abstract available via the publisher link."}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderCoauthors() {
+      const container = document.getElementById("coauthors-list");
+      container.innerHTML = COAUTHORS.map((c, idx) => {
+        const initials = c.name.split(" ").filter(Boolean).slice(0, 2).map((s) => s[0]).join("").toUpperCase();
+        const wash = idx % 3 === 0 ? "var(--marker-blue-wash)" : idx % 3 === 1 ? "var(--marker-ochre-wash)" : "var(--marker-red-wash)";
+        return `
+          <div class="flex items-center gap-3 p-2.5 rounded-lg border" style="background: var(--paper-inset); border-color: var(--hairline);">
+            <div class="w-8 h-8 rounded-md flex items-center justify-center text-xs font-mono-code font-bold shrink-0 border-[1.5px]"
+                 style="background: ${wash}; color: var(--ink); border-color: var(--border-ink);">
+              ${initials}
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">${c.name}</div>
+              <div class="text-xs truncate" style="color: var(--ink-muted);">${c.role}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. CITATION CHART (SKETCHBOOK INK & MARKER PALETTE)
+    // =========================================================================
+    function initChart() {
+      const ctx = document.getElementById("citation-chart");
+      if (!ctx || typeof Chart === "undefined") return;
+
+      citationChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["2024", "2025", "2026"],
+          datasets: [{
+            label: "Citations",
+            data: [8, 13, 25],
+            borderWidth: 2,
+            borderRadius: 6,
+            borderSkipped: false,
+            maxBarThickness: 62,
+            backgroundColor: ["#E9B44C", "#2B59C3", "#D95D39"],
+            borderColor: "#1D2433"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 850, easing: "easeOutQuart" },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              padding: 10,
+              cornerRadius: 8,
+              titleFont: { family: "JetBrains Mono, monospace", size: 12 },
+              bodyFont: { family: "Lora, serif", size: 13 }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "JetBrains Mono, monospace", size: 12 } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 28,
+              ticks: { stepSize: 5, font: { family: "JetBrains Mono, monospace", size: 11 } }
+            }
+          }
+        }
+      });
+      updateChartTheme();
+    }
+
+    function updateChartTheme() {
+      if (!citationChart) return;
+      const dark = state.theme === "dark";
+      const inkCol = dark ? "#F2ECE1" : "#1D2433";
+      const gridCol = dark ? "rgba(242, 236, 225, 0.12)" : "rgba(29, 36, 51, 0.10)";
+
+      citationChart.data.datasets[0].backgroundColor = dark
+        ? ["#ECC062", "#74A3FF", "#F07F5E"]
+        : ["rgba(233, 180, 76, 0.72)", "rgba(43, 89, 195, 0.78)", "rgba(217, 93, 57, 0.85)"];
+      citationChart.data.datasets[0].borderColor = inkCol;
+      citationChart.options.scales.x.ticks.color = inkCol;
+      citationChart.options.scales.y.ticks.color = inkCol;
+      citationChart.options.scales.y.grid.color = gridCol;
+      citationChart.update();
+    }
+
+    // =========================================================================
+    // 7. TERM TOOLTIPS, MODALS, CLIPBOARD & SCROLL TRACKING
+    // =========================================================================
+    function initTermAnnotations() {
+      const tooltip = document.getElementById("term-tooltip");
+      let activeTermBtn = null;
+
+      function showNote(btn) {
+        const key = btn.getAttribute("data-term");
+        const note = TERM_NOTES[key];
+        if (!note) return;
+        activeTermBtn = btn;
+        tooltip.innerHTML = `
+          <div class="font-mono-code font-bold text-xs mb-1" style="color: var(--marker-red);">${note.title}</div>
+          <div style="color: var(--ink-secondary);">${note.desc}</div>
+        `;
+        const rect = btn.getBoundingClientRect();
+        const top = Math.min(window.innerHeight - 150, rect.bottom + 10);
+        const left = Math.max(12, Math.min(window.innerWidth - 330, rect.left - 16));
+        tooltip.style.top = `${top}px`;
+        tooltip.style.left = `${left}px`;
+        tooltip.classList.add("show");
+        tooltip.setAttribute("aria-hidden", "false");
+      }
+
+      function hideNote() {
+        activeTermBtn = null;
+        tooltip.classList.remove("show");
+        tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      document.querySelectorAll(".term-note").forEach((btn) => {
+        btn.addEventListener("mouseenter", () => showNote(btn));
+        btn.addEventListener("focus", () => showNote(btn));
+        btn.addEventListener("mouseleave", hideNote);
+        btn.addEventListener("blur", hideNote);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (activeTermBtn === btn) hideNote();
+          else showNote(btn);
+        });
+      });
+
+      document.addEventListener("click", hideNote);
+      window.addEventListener("scroll", hideNote, { passive: true });
+    }
+
+    function openBibtexModal(pubId) {
+      const pub = state.publications.find((p) => p.id === pubId);
+      if (!pub) return;
+      state.activeBibtexId = pubId;
+      document.getElementById("bibtex-modal-title").textContent = pub.title;
+      document.getElementById("bibtex-content").textContent = pub.bibtex || buildBibtex(pub);
+      document.getElementById("bibtex-modal").classList.add("open");
+    }
+
+    function closeBibtexModal() {
+      state.activeBibtexId = null;
+      document.getElementById("bibtex-modal").classList.remove("open");
+    }
+
+    function openImageLightbox(pubId) {
+      const pub = state.publications.find((p) => p.id === pubId);
+      if (!pub || !pub.image) return;
+      document.getElementById("lightbox-img").src = pub.image;
+      document.getElementById("lightbox-img").alt = pub.title;
+      document.getElementById("lightbox-caption").textContent = pub.title;
+      document.getElementById("image-lightbox").classList.add("open");
+    }
+
+    function closeImageLightbox() {
+      document.getElementById("image-lightbox").classList.remove("open");
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function initScrollTracking() {
+      const progressEl = document.getElementById("scroll-progress");
+      const backBtn = document.getElementById("back-to-top");
+      const sections = ["hero", "about", "research", "publications", "metrics", "connect"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const desktopLinks = document.querySelectorAll("#desktop-nav .nav-link");
+      const dockLinks = document.querySelectorAll("#mobile-dock .mobile-dock-link");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressEl.style.width = `${pct}%`;
+
+        if (scrollTop > 420) backBtn.classList.add("show");
+        else backBtn.classList.remove("show");
+
+        let currentId = "hero";
+        sections.forEach((sec) => {
+          if (scrollTop >= sec.offsetTop - 160) currentId = sec.id;
+        });
+
+        desktopLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+        dockLinks.forEach((link) => {
+          const sec = link.getAttribute("data-section");
+          const mapped = currentId === "metrics" ? "publications" : currentId;
+          link.classList.toggle("active", sec === mapped);
+        });
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION & EVENT WIRING
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      state.publications = BASELINE_PUBLICATIONS.map((p) => ({ ...p }));
+      const savedTheme = loadPref("mn_tinycharts_theme", "light");
+
+      renderCoauthors();
+      initChart();
+      applyTheme(savedTheme, false);
+      renderYearFilters();
+      renderPublications();
+      initTermAnnotations();
+      initScrollTracking();
+      resetStatechart();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      // Non-blocking live sync
+      syncLivePapers(false);
+
+      // Statechart controls
+      document.querySelectorAll(".sc-event-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopDeskAutoLoop();
+          applyDeskState(btn.getAttribute("data-event"));
+        });
+      });
+
+      document.querySelectorAll("#research-desk-svg .desk-clickable").forEach((el) => {
+        el.addEventListener("click", () => {
+          stopDeskAutoLoop();
+          applyDeskState(el.getAttribute("data-action"));
+        });
+      });
+
+      document.getElementById("sc-play-all").addEventListener("click", toggleDeskAutoLoop);
+      document.getElementById("sc-reset").addEventListener("click", resetStatechart);
+      startDeskAutoLoop();
+
+      document.getElementById("sc-toggle-logic").addEventListener("click", (e) => {
+        const panel = document.getElementById("sc-logic-panel");
+        const isOpen = panel.classList.toggle("open");
+        e.currentTarget.setAttribute("aria-expanded", String(isOpen));
+        e.currentTarget.classList.toggle("is-active", isOpen);
+      });
+
+      // Theme toggle
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark", true);
+      });
+
+      // Mobile menu
+      const mobileMenu = document.getElementById("mobile-menu");
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Research tabs
+      document.querySelectorAll(".research-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeResearchTab = btn.getAttribute("data-tab");
+          renderResearchTab();
+        });
+      });
+
+      // Year filters
+      document.getElementById("year-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".pub-filter");
+        if (!btn) return;
+        state.pubFilter = btn.getAttribute("data-year");
+        renderYearFilters();
+        renderPublications();
+      });
+
+      // Search
+      document.getElementById("pub-search").addEventListener("input", (e) => {
+        state.pubQuery = e.target.value;
+        renderPublications();
+      });
+
+      // Live Sync
+      document.getElementById("sync-live-btn").addEventListener("click", () => syncLivePapers(true));
+
+      // Publication card clicks
+      document.getElementById("publications-list").addEventListener("click", (e) => {
+        const absBtn = e.target.closest(".toggle-abstract");
+        if (absBtn) {
+          const id = absBtn.getAttribute("data-pub-id");
+          if (state.expandedPubs.has(id)) state.expandedPubs.delete(id);
+          else state.expandedPubs.add(id);
+          renderPublications();
+          return;
+        }
+        const bibBtn = e.target.closest(".open-bibtex");
+        if (bibBtn) {
+          openBibtexModal(bibBtn.getAttribute("data-pub-id"));
+          return;
+        }
+        const imgBtn = e.target.closest(".open-lightbox");
+        if (imgBtn) {
+          openImageLightbox(imgBtn.getAttribute("data-pub-id"));
+        }
+      });
+
+      // Modals
+      document.getElementById("bibtex-close").addEventListener("click", closeBibtexModal);
+      document.getElementById("bibtex-modal").addEventListener("click", (e) => {
+        if (e.target.id === "bibtex-modal") closeBibtexModal();
+      });
+      document.getElementById("bibtex-copy").addEventListener("click", () => {
+        copyText(document.getElementById("bibtex-content").textContent, "BibTeX copied to clipboard!");
+      });
+
+      document.getElementById("lightbox-close").addEventListener("click", closeImageLightbox);
+      document.getElementById("image-lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "image-lightbox") closeImageLightbox();
+      });
+
+      // Copy email buttons
+      document.getElementById("hero-copy-email").addEventListener("click", () => {
+        copyText("nguyendatminhvn@gmail.com", "Email copied: nguyendatminhvn@gmail.com");
+      });
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        copyText("nguyendatminhvn@gmail.com", "Email copied: nguyendatminhvn@gmail.com");
+      });
+
+      // Escape key closes modals
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (state.activeBibtexId) closeBibtexModal();
+          closeImageLightbox();
+        }
+      });
+
+      // Back to top
+      document.getElementById("back-to-top").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>
