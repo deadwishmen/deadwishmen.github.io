@@ -1,0 +1,8 @@
+# Local agent configuration & specification
+.agent/
+SPEC.md
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
